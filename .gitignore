@@ -1,0 +1,21 @@
+# Python virtual environments stay local.
+/.venv/
+/venv/
+/env/
+/.python-venv/
+
+# Temporary PyInstaller products; bin/ contains published executables.
+/build/
+/dist/
+/.pyinstaller/
+*.spec
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Local configuration, credentials, logs, and runtime output.
+/Message.cfg
+*.local.cfg
+/logs/
+*.log
+*.err

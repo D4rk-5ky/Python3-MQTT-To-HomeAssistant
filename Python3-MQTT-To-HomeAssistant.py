@@ -10,6 +10,8 @@ import glob
 import paho.mqtt.client as mqtt
 import time
 
+__version__ = "0.0.1"
+
 # This is for my custom logger, that should make it possible to write all types of erros to files (Even the python script itself)
 class CustomLogger(logging.Logger):
     def __init__(self, name, log_filename):
@@ -229,6 +231,7 @@ def main():
 
     # Setup the arguments the script need
     parser = argparse.ArgumentParser(description='Send a message to HomeAssistant with MQTT')
+    parser.add_argument('--version', action='version', version=__version__)
     parser.add_argument('-c', '--config', required=True, help='Command: Location for config file')
     
     args = parser.parse_args()
@@ -268,7 +271,7 @@ def main():
         mqtt_password = config.get('MQTT-To-HomeAssistant', 'mqtt_password')
 
             # Create MQTT client instance
-        client = mqtt.Client()
+        client = mqtt.Client(callback_api_version=mqtt.CallbackAPIVersion.VERSION1)
         client.enable_logger(logging.getLogger("paho"))
         client.username_pw_set(mqtt_username, mqtt_password)
         client.on_connect = lambda client, userdata, flags, rc: mqtt_connect(client, userdata, flags, rc, mqtt_topic, mqtt_message, logger, error_logger)
